@@ -9,13 +9,13 @@ dev:
 	$(MAKE) -j2 backend frontend
 
 backend:
-	cd backend && uv run image-analyzer
+	cd backend && uv run python -m image_analyzer
 
 frontend:
 	cd frontend && npm run dev
 
 test:
-	cd backend && uv run pytest
+	cd backend && uv run python -m pytest
 	cd frontend && npm run typecheck && npm run lint
 
 # Regenerate frontend/src/lib/types.gen.ts (backend must be running).

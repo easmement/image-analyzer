@@ -86,11 +86,24 @@ def transaction() -> Generator[sqlite3.Connection]:
 
 
 def init_db() -> None:
-    with transaction() as conn:
+    """Bring the schema up to date. Safe when several processes start at once (the reloader can
+    overlap an old and a new server): the write lock is taken before the version is read, so the
+    second process waits, then sees the migrations already applied."""
+    conn = connect()
+    try:
+        conn.autocommit = True  # we manage the transaction; executescript() mustn't commit it
         conn.execute("PRAGMA journal_mode = WAL")
-        version = conn.execute("PRAGMA user_version").fetchone()[0]
-        for i, script in enumerate(MIGRATIONS[version:], start=version + 1):
-            conn.executescript(f"BEGIN; {script} PRAGMA user_version = {i}; COMMIT;")
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            version = conn.execute("PRAGMA user_version").fetchone()[0]
+            for i, script in enumerate(MIGRATIONS[version:], start=version + 1):
+                conn.executescript(f"{script} PRAGMA user_version = {i};")
+            conn.execute("COMMIT")
+        except BaseException:
+            conn.execute("ROLLBACK")
+            raise
+    finally:
+        conn.close()
 
 
 def get_db() -> Iterator[sqlite3.Connection]:

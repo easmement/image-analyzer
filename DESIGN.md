@@ -142,7 +142,8 @@ flowchart LR
 backend/
   pyproject.toml
   src/image_analyzer/
-    __init__.py          # main(): uvicorn entry point (`uv run image-analyzer`)
+    __init__.py          # main(): uvicorn entry point (`uv run python -m image_analyzer`)
+    __main__.py          # `python -m image_analyzer` (works where Smart App Control blocks .exe launchers)
     main.py              # FastAPI app: routers, middleware, re-arms watched libraries on startup
     eval.py              # `make eval`: score classify() against the labelled fixtures
     api/                 # routers: health, libraries, jobs, images, groups, compare, search, settings

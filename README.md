@@ -231,11 +231,15 @@ cd ../frontend && npm install
 Start each in its own terminal:
 
 ```bash
-cd backend && uv run image-analyzer   # API on http://127.0.0.1:8001
-cd frontend && npm run dev            # UI on http://localhost:3000
+cd backend && uv run python -m image_analyzer   # API on http://127.0.0.1:8001
+cd frontend && npm run dev                       # UI on http://localhost:3000
 ```
 
 Then open http://localhost:3000.
+
+On Windows with Smart App Control turned on, use `uv run python -m …` as shown rather than
+`uv run image-analyzer` or `uv run pytest`. Smart App Control blocks the unsigned `.exe`
+launchers that uv creates in `.venv\Scripts`, but it allows `python.exe`.
 
 With `make` installed, `make install` and `make dev` do the same in one command each.
 
