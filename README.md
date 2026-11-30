@@ -3,6 +3,8 @@
 Find exact duplicates, near-duplicates and visually similar images in local folders.
 Python (FastAPI) backend, Next.js + MUI frontend. See [DESIGN.md](DESIGN.md) and [PLAN.md](PLAN.md).
 
+![Duplicates page in Similar mode: groups of burst shots and copies, with the suggested keeper outlined in green](docs/image-analyzer-duplicates.png)
+
 ## What it does
 
 You register one or more local folders as **libraries**. The app scans each one recursively,
